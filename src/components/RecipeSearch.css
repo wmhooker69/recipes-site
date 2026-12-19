@@ -1,0 +1,39 @@
+.recipe-search {
+  margin-bottom: 1rem;
+}
+
+.recipe-search label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  color: #2b2420;
+}
+
+.recipe-search__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.recipe-search input {
+  flex: 0 1 24rem;
+  min-width: 0;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  color: #2b2420;
+  background: #fff;
+  border: 1px solid #eadfd3;
+  border-radius: 0.5rem;
+}
+
+.recipe-search input:focus-visible {
+  outline: 2px solid #b4451f;
+  outline-offset: 1px;
+  border-color: #b4451f;
+}
+
+.recipe-search__status {
+  color: #6b5f57;
+  font-size: 0.9rem;
+}

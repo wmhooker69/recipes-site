@@ -1,0 +1,97 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { title, description, ogImage } = Astro.props;
+// Social sites need an absolute image URL; resolve against `site` in astro.config.mjs.
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site ?? Astro.url).href : undefined;
+const year = new Date().getFullYear();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {description && <meta name="description" content={description} />}
+    {ogImageUrl && (
+      <>
+        <meta property="og:title" content={title} />
+        <meta property="og:image" content={ogImageUrl} />
+        {description && <meta property="og:description" content={description} />}
+      </>
+    )}
+    <title>{title} | Full Plate</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Full Plate</a>
+      <p class="tagline">Real dinners in 30 minutes or less.</p>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>Full Plate · © {year}</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    color: #2b2420;
+    background: #faf7f2;
+  }
+
+  .site-header,
+  main,
+  .site-footer {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .site-header {
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .brand {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #b4451f;
+    text-decoration: none;
+  }
+
+  .brand:hover,
+  .brand:focus-visible {
+    text-decoration: underline;
+  }
+
+  .tagline {
+    margin: 0.25rem 0 0;
+    color: #6b5f57;
+  }
+
+  .site-footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid #eadfd3;
+    font-size: 0.9rem;
+    color: #8a7d73;
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+</style>

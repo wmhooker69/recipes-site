@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const events = await getCollection("events");
+  return events.map((event) => ({ params: { id: event.id }, props: { event } }));
+}
+
+const { event } = Astro.props;
+const { Content } = await render(event);
+const { title, date, venue, genre, ticketPrice } = event.data;
+---
+
+<BaseLayout title={title}>
+  <article class="event">
+    <h1>{title}</h1>
+    <p class="meta">
+      <time datetime={date.toISOString()}>{date.toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "long" })}</time>
+      · {venue} · {genre} · ${ticketPrice}
+    </p>
+    <Content />
+  </article>
+  <p><a href="/events/">← All events</a></p>
+</BaseLayout>
+
+<style>
+  .event {
+    max-width: 44rem;
+  }
+
+  .event h1 {
+    margin: 0 0 0.5rem;
+    line-height: 1.2;
+  }
+
+  .meta {
+    color: #6b5f57;
+    font-size: 0.9rem;
+  }
+
+  a {
+    color: #b4451f;
+  }
+</style>
