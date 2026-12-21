@@ -14,11 +14,11 @@ const requestLogger: SpanProcessor = {
     if (attributes["next.bubble"]) return; // the proxy.ts step itself, not the real response
     const route = String(attributes["http.target"]).split("?")[0];
     if (route.startsWith("/_next/")) return; // same exclusion as proxy.ts
-    // Vercel sets the 404 itself, so there the app's own status for this page still says 200.
+    // On Vercel, a missing page still says 200 here and a missing file has no status at all.
     const isNotFound = String(attributes["next.route"]).startsWith("/_not-found");
     log.info("request.finished", {
       route,
-      status: isNotFound ? 404 : Number(attributes["http.status_code"]),
+      status: isNotFound ? 404 : Number(attributes["http.status_code"] ?? 404),
       ms: Math.round(seconds * 1000 + nanoseconds / 1e6),
     });
   },
