@@ -11,8 +11,11 @@
     "start": "next start"
   },
   "dependencies": {
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/sdk-trace-node": "^2.12.2",
     "next": "^16.5.3",
     "pg": "^8.23.1",
+    "pino": "^10.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
