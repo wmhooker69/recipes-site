@@ -2,7 +2,12 @@ import { Pool } from "pg";
 import { log } from "../lib/log";
 
 // The secret comes from the environment, never from the code.
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+// pg already treats these modes as verify-full; saying so stops a warning that hosts log as an error.
+const connectionString = process.env.DATABASE_URL?.replace(
+  /sslmode=(prefer|require|verify-ca)\b/,
+  "sslmode=verify-full",
+);
+const pool = new Pool({ connectionString, max: 5 });
 pool.on("error", (error) => log.warn("db.idle_connection_lost", { message: error.message }));
 
 // Ask the database on every visit instead of saving one answer at build time.
