@@ -1,1 +1,5 @@
 chromadb==1.5.9
+anthropic>=2.25
+python-dotenv>=1.0
+# chromadb 1.5.9 calls Tokenizer.enable_truncation, which tokenizers 1.0 removed.
+tokenizers==0.22.2
