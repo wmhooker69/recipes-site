@@ -8,7 +8,7 @@ from chromadb.config import Settings
 STORE_DIR = Path(__file__).resolve().parent.parent / "chroma_data"
 
 
-def get_collection(name="recipes"):
+def get_collection(name="recipes", create=True):
     # PersistentClient writes to disk. chromadb.Client() and EphemeralClient() keep
     # everything in memory and lose it when the script ends.
     client = chromadb.PersistentClient(
@@ -16,4 +16,10 @@ def get_collection(name="recipes"):
     )
     # name picks the collection: "recipes" (Week 8 samples) or "trailhead" (the 216 passages).
     # get_or_create reopens the saved collection instead of replacing it.
-    return client.get_or_create_collection(name)
+    if create:
+        return client.get_or_create_collection(name)
+    # create=False is for read-only scripts: a missing collection is an error, not a new empty one.
+    try:
+        return client.get_collection(name)
+    except Exception:
+        return None
