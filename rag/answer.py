@@ -14,7 +14,7 @@ from pathlib import Path
 
 from store import get_collection
 
-TOP_K = 3
+TOP_K = 5
 MODEL = "claude-sonnet-5-6"
 REFUSAL = "I don't know"
 ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
