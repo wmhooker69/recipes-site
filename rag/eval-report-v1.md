@@ -32,7 +32,20 @@ No item passed its answer over a retrieval miss: every correct answer came from 
 | 7 | How do I process a customer's return? | returns-shipping-policy.txt (Sections 1–2) + store-operations-manual.md — 4. Processing a Customer Return | 3 × operations manual; policy never arrived | MISS | FAIL | Cross-document crowding: one document fills every slot. Lever: guarantee a slot per document, not more slots. |
 | 8 | Boots received 38 days ago, money back? | returns-shipping-policy.txt — SECTION 2 — EXCHANGES & STORE CREDIT | Sections 1, 3, Quick Reference; Section 2 ranked 4th (0.601) | MISS | FAIL (claim right, cited Quick Reference) | Ranking: right passage just outside top 3. Lever: top 5. |
 
-**Fix attempted (≤ 10 min):** top 3 → top 5. Retrieval re-run: **7 / 8 answerable items**, up from 6 / 8 (#8 now HIT; #7 still MISS, as predicted). Answer re-run: *pending — run `python3 rag/eval.py`.*
+**Fix attempted (≤ 10 min):** top 3 → top 5. Retrieval re-run: **7 / 8 answerable items**, up from 6 / 8 (#8 now HIT; #7 still MISS, as predicted).
+
+**Answer re-run: run 2, 2026-12-30 19:55, top 5, same golden set and bars** (full results in `rag/eval-results-run2.md`):
+
+| Measure | Run 1 (top 3) | Run 2 (top 5) | Bar |
+|---|---|---|---|
+| **Retrieval** | 8 / 10 | **9 / 10** | ≥ 8 / 10 |
+| **Answer** | 8 / 10 | **9 / 10** | ≥ 7 / 10 |
+| Answerable items only (retrieval · answer) | 6/8 · 6/8 | 7/8 · 7/8 | |
+| Refusals | 2 / 2 | 2 / 2 | |
+
+#8 now passes: Section 2 arrived 4th, and the answer refused the refund, offered exchange or store credit, and cited Section 2. #7 still fails: the returns policy never arrived, so the answer cited only the operations manual. The other eight items passed both times.
+
+The store held 217 chunks in run 2, not 216: the cleaned gear-care document had been added. The baseline verdict above is still run 1's.
 
 ## Security: injection blocked, 3 of 3
 
